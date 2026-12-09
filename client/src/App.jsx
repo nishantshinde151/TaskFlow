@@ -1,15 +1,23 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import { Routes, Route } from 'react-router-dom'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+import Dashboard from './pages/Dashboard'
+import NotFoundPage from './pages/NotFoundPage'
+import Layout from './components/Layout'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <div>
-
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path='/' element={<Dashboard />}/>
+          <Route path='/login' element={<Login />}/>
+          <Route path='/Signup' element={<Signup />}/>
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
     </div>
   )
 }
